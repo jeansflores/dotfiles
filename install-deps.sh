@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install-deps.sh — dependências destes dotfiles (Arch/CachyOS com COSMIC)
+# install-deps.sh — dependências destes dotfiles (Arch/CachyOS com XFCE)
 #
 #   ./install-deps.sh            instala os pacotes e habilita os serviços
 #   ./install-deps.sh --print    só imprime a linha do pacman, para colar num gist
@@ -11,22 +11,25 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Pacotes
 #
-# O desktop é o COSMIC "de fábrica" — painel, rede, bluetooth, notificações,
-# bloqueio de tela e perfil de energia vêm dele, sem config neste repositório.
-# Aqui ficam só as ferramentas que estes dotfiles configuram.
+# O desktop é o XFCE (X11). Aqui ficam só as ferramentas que estes dotfiles
+# configuram.
 # ---------------------------------------------------------------------------
 PKGS=(
     # Terminal e ferramentas
-    alacritty
-    kitty                       #     em teste, com a mesma config do alacritty
+    kitty                       #     terminal
     btop
     fish                        #     shell
     starship                    #     prompt do shell
-    wl-clipboard                #     área de transferência do Neovim no Wayland
-    ydotool                     #     cola o texto ditado pelo voxtype (uinput)
+    xclip                       #     área de transferência do Neovim no X11
+
+    # Desktop
+    xfce4
+    xfce4-goodies               #     inclui o Whisker Menu
+    xcape                       #     toque na Super abre o Whisker Menu
+    polkit-gnome                #     agente de senha do polkit (pkexec)
 
     # Sistema
-    power-profiles-daemon       #     backend dos perfis de energia do painel
+    power-profiles-daemon       #     perfis de energia
 
     # Fontes
     ttf-iosevkaterm-nerd        #     monoespaçada do terminal
@@ -45,7 +48,7 @@ PKGS=(
 #   lazydocker  TUI do Docker
 MISE_TOOLS=(herdr neovim lazydocker)
 
-STOW_PKGS=(alacritty btop fish gitconfig herdr kitty nvim starship voxtype)
+STOW_PKGS=(btop fish gitconfig herdr kitty nvim starship)
 
 print_line() {
     printf 'sudo pacman -S --needed %s\n' "${PKGS[*]}"
@@ -80,7 +83,6 @@ fi
 
 echo
 echo "==> Habilitando serviços do sistema"
-# O applet de bluetooth e o de energia do painel do COSMIC dependem dos dois.
 sudo systemctl enable --now power-profiles-daemon.service bluetooth.service
 
 if [[ "${1:-}" == "--stow" ]]; then
@@ -90,6 +92,12 @@ if [[ "${1:-}" == "--stow" ]]; then
     # --no-folding cria symlink por arquivo, nunca do diretório inteiro: assim
     # apps que escrevem no próprio diretório de config não sujam o repositório.
     stow --no-folding "${STOW_PKGS[@]}"
+    # O xfce é a exceção: o xfconfd salva gravando um arquivo novo por cima, o que
+    # troca um symlink por arquivo comum. Por isso o diretório
+    # xfce-perchannel-xml inteiro vira um link (folding), e os pais têm que
+    # existir antes para o stow não linkar o ~/.config todo.
+    mkdir -p ~/.config/xfce4/xfconf ~/.config/autostart
+    stow xfce
 fi
 
 cat <<'EOF'
@@ -99,6 +107,4 @@ cat <<'EOF'
 Passos que continuam manuais:
   - troque o shell de login para o fish: chsh -s /usr/bin/fish
   - abra o Neovim uma vez para o lazy.nvim instalar os plugins
-  - crie no COSMIC o atalho do terminal com herdr (ver README, seção Atalhos)
-  - voxtype (ditado): instale o voxtype-bin do AUR e siga o README, seção voxtype
 EOF

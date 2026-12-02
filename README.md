@@ -1,9 +1,8 @@
 # dotfiles
 
 Configuração das ferramentas de terminal que uso no CachyOS, toda na paleta
-**Catppuccin Mocha**. O desktop é o **COSMIC** de fábrica: painel, rede,
-bluetooth, notificações, bloqueio de tela e perfil de energia vêm dele, sem
-config aqui.
+**Catppuccin Mocha**. O desktop é o **XFCE** (X11), com os atalhos de janela
+no estilo do Windows (ver [xfce](#xfce)).
 
 Os arquivos são organizados em pacotes [GNU Stow](https://www.gnu.org/software/stow/):
 cada diretório do primeiro nível replica a hierarquia a partir do `$HOME`.
@@ -24,7 +23,7 @@ O que precisa casar entre os dois é só isto:
 > **Não use `stow *`.** Num `$HOME` limpo, o stow sem `--no-folding` transforma o
 > `~/.config` inteiro num link para dentro deste repositório, e o `*` ainda
 > tentaria stowar o `README.md` e o próprio `install-deps.sh`. O
-> `install-deps.sh --stow` usa `--no-folding` e aplica só os 9 pacotes de verdade.
+> `install-deps.sh --stow` usa `--no-folding` e aplica só os 8 pacotes de verdade.
 
 O script faz, nesta ordem: instala os pacotes do pacman, instala pelo `mise` as
 ferramentas que não existem no pacman, habilita os serviços e aplica os symlinks.
@@ -39,11 +38,11 @@ Para só ver o que seria instalado:
 
 | | vem de | por quê |
 | --- | --- | --- |
-| alacritty, btop, stow, mise, … | `pacman` | estão em `PKGS` no script |
+| kitty, btop, xfce4, stow, mise, … | `pacman` | estão em `PKGS` no script |
 | **herdr**, **neovim**, **lazydocker** | `mise` | não existem nos repositórios; estão em `MISE_TOOLS` |
 
 O `mise` instala os binários em `~/.local/share/mise/`, e os **shims não estão
-no `PATH` de processos subidos pelo COSMIC** — atalhos de teclado e lançadores
+no `PATH` de processos subidos pelo desktop** — atalhos de teclado e lançadores
 não passam por shell de login. Por isso o atalho do herdr usa o caminho
 absoluto do shim. Se uma dessas ferramentas funcionar no terminal mas não por
 um atalho, é aqui que se olha.
@@ -54,7 +53,6 @@ um atalho, é aqui que se olha.
    senha; vale a partir do próximo login).
 2. **Abra o Neovim uma vez.** O lazy.nvim instala os plugins no primeiro
    arranque, incluindo o colorscheme.
-3. **Crie o atalho do herdr** no COSMIC (ver [Atalhos](#atalhos)).
 
 Para aplicar (ou remover) um pacote isolado:
 
@@ -65,21 +63,20 @@ stow -D nvim               # remove
 
 > O `--no-folding` cria um symlink por **arquivo**, nunca do diretório inteiro.
 > Sem isso, um app que grava no próprio diretório de config passaria a gravar
-> dentro do repositório.
+> dentro do repositório. A exceção é o `xfce` (ver [xfce](#xfce)).
 
 ## Pacotes
 
 | Pacote | O que cobre |
 | --- | --- |
-| `alacritty` | terminal |
-| `kitty` | terminal em teste, espelho do `alacritty` (mesma fonte, padding e paleta) |
+| `kitty` | terminal |
 | `herdr` | multiplexador de agentes |
 | `nvim` | Neovim (LazyVim) |
 | `btop` | monitor de sistema |
 | `fish` | shell de login: mise, starship, pyenv e as envs do `api_gv3` |
 | `starship` | prompt do shell (ícone de branch no tamanho cheio) |
 | `gitconfig` | git |
-| `voxtype` | ditado por voz em pt-BR: config, atalho `Meta+H` e notificação com o tempo de gravação |
+| `xfce` | atalhos, painel e demais configs do XFCE, mais o autostart do `xcape` e do `polkit-gnome` |
 
 ## fish
 
@@ -95,45 +92,30 @@ interpreta é o bash, e o fish só importa as variáveis que ele define.
 O `fish_variables` (variáveis universais) fica fora do repositório: o fish
 reescreve esse arquivo sozinho.
 
-## voxtype
+## xfce
 
-Ditado por voz (Whisper local, modelo `small`, `pt`): `Meta+H` começa a
-gravar, `Meta+H` de novo transcreve e cola o texto na janela em foco. O modelo
-só fica na memória enquanto transcreve (`on_demand_loading`). Uma notificação
-mostra o tempo de gravação (`~/.local/bin/voxtype-timer`, via
-`pre_recording_command`).
-
-No KDE o texto é colado pelo `ydotool` com `ctrl+shift+v`: o `eitype` pede a
-permissão do portal de controle remoto a cada ditado e o KWin rejeita a sessão,
-e digitar tecla por tecla perde os acentos. Passos fora do stow:
-
-```sh
-paru -S voxtype-bin                       # AUR
-echo 'KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"' \
-  | sudo tee /etc/udev/rules.d/60-uinput.rules
-sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput
-voxtype setup --download --model small
-systemctl --user enable --now ydotool voxtype
-kwriteconfig6 --file kglobalshortcutsrc --group services \
-  --group voxtype-toggle.desktop --key _launch "Meta+H"   # vale no próximo login
-```
-
-## Atalhos
-
-O COSMIC guarda os atalhos em `~/.config/cosmic`, fora deste repositório. Dá
-para criá-los em **Configurações → Teclado → Atalhos de teclado → Atalhos
-personalizados**, ou editando direto
-`~/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom` — o COSMIC
-lê o arquivo na hora.
-
-| Atalho | Comando |
+| Atalho | Ação |
 | --- | --- |
-| `Super+Return` | `kitty` |
-| `Super+Alt+Return` | `kitty /home/jean/.local/share/mise/shims/herdr` |
+| `Super` (toque) | abre o Whisker Menu |
+| `Super+←` / `Super+→` | janela na metade esquerda / direita |
+| `Super+↑` | maximiza / restaura |
+| `Super+↓` | minimiza |
 
-O terminal padrão do sistema fica em `system_actions`, no mesmo diretório
-(`Terminal: "kitty"`). No alacritty, o comando do herdr leva `-e`:
-`alacritty -e /home/jean/.local/share/mise/shims/herdr`.
+Duas armadilhas do XFCE 4.20:
+
+- **Um atalho por ação no xfwm4.** Se uma ação tiver dois binds (o padrão
+  `<Super>KP_Right` e o `<Super>Right`, por exemplo), um deles some ao acaso.
+  Ao trocar um atalho de janela, apague o antigo.
+- **`Super_L` sozinho quebra todos os `Super+tecla`.** O atalho agarra o teclado
+  quando a tecla desce, e o xfwm4 não vê mais as combinações. Por isso o toque
+  na `Super` passa pelo `xcape` (`Super_L` → `Alt+F1`), e o `Alt+F1` abre o
+  Whisker Menu.
+
+O pacote linka o diretório `xfce-perchannel-xml` inteiro, e não arquivo por
+arquivo: o `xfconfd` salva gravando um arquivo novo por cima, o que trocaria um
+symlink por um arquivo comum sem aviso. Com o diretório linkado, toda mudança
+feita pelas Configurações cai aqui, inclusive painel, monitores e energia — o
+`git status` vai acusar essas mudanças.
 
 ## Paleta
 
@@ -145,7 +127,6 @@ seleção passa a ser `surface1` com `text`, como no herdr.
 
 | arquivo | o que tem |
 | --- | --- |
-| `alacritty/.config/alacritty/alacritty.toml` | `catppuccin-mocha.toml` de [catppuccin/alacritty](https://github.com/catppuccin/alacritty), colado no fim, com os fundos e a seleção trocados |
 | `kitty/.config/kitty/current-theme.conf` | `mocha.conf` de [catppuccin/kitty](https://github.com/catppuccin/kitty), incluído pelo `kitty.conf`, com os fundos e a seleção trocados |
 | `btop/.config/btop/themes/catppuccin_mocha.theme` | de [catppuccin/btop](https://github.com/catppuccin/btop), com `main_bg` trocado |
 | `herdr/.config/herdr/config.toml` | herdr TUI: tema `terminal` + fundos escuros em `[theme.custom]` |
@@ -234,7 +215,3 @@ mudança nele, foi isso.
 A monoespaçada do terminal é a **IosevkaTerm Nerd Font**: estreita, cabe mais
 código por linha e funciona bem com o nvim em splits. Use a variante sem
 "Mono" — na "Mono" os ícones são espremidos em uma célula e ficam minúsculos.
-
-Mesmo assim, os ícones ficam menores que no ghostty: o alacritty desenha cada
-glyph no tamanho que a fonte define, sem ampliá-lo para preencher a célula. Ele
-também não faz ligaduras: `->` e `!=` aparecem como caracteres separados.
