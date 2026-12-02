@@ -32,6 +32,11 @@
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu">
       <property name="recent" type="array">
+        <value type="string" value="xfce-mouse-settings.desktop"/>
+        <value type="string" value="xfce-ui-settings.desktop"/>
+        <value type="string" value="herdr-app.desktop"/>
+        <value type="string" value="google-chrome.desktop"/>
+        <value type="string" value="slack.desktop"/>
         <value type="string" value="xfce-keyboard-settings.desktop"/>
         <value type="string" value="xfce-settings-manager.desktop"/>
       </property>
@@ -62,6 +67,7 @@
         <value type="string" value="wi-fi network connection “tp-link_c228_5g ” active: tp-link_c228_5g  (59%)"/>
       </property>
       <property name="known-items" type="array">
+        <value type="string" value="Slack_status_icon_1"/>
         <value type="string" value="Cachy-Update"/>
         <value type="string" value="blueman"/>
       </property>
@@ -81,6 +87,7 @@
     <property name="plugin-18" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
       <property name="volume-max" type="uint" value="100"/>
+      <property name="known-players" type="string" value="Chrome;google-chrome"/>
     </property>
   </property>
 </channel>
