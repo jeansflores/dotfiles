@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=xcape (Super tap opens Whisker Menu)
+Exec=xcape -e "Super_L=Alt_L|F1"
+OnlyShowIn=XFCE;
