@@ -1,8 +1,8 @@
 # dotfiles
 
 Configuração das ferramentas de terminal que uso no CachyOS, toda na paleta
-**Catppuccin Mocha**. O desktop é o **XFCE** (X11), com os atalhos de janela
-no estilo do Windows (ver [xfce](#xfce)).
+**Catppuccin Mocha**. O desktop é o **KDE Plasma** (Wayland) da instalação do
+CachyOS, sem config aqui.
 
 Os arquivos são organizados em pacotes [GNU Stow](https://www.gnu.org/software/stow/):
 cada diretório do primeiro nível replica a hierarquia a partir do `$HOME`.
@@ -38,7 +38,7 @@ Para só ver o que seria instalado:
 
 | | vem de | por quê |
 | --- | --- | --- |
-| kitty, btop, xfce4, stow, mise, … | `pacman` | estão em `PKGS` no script |
+| kitty, btop, stow, mise, … | `pacman` | estão em `PKGS` no script |
 | **herdr**, **neovim**, **lazydocker** | `mise` | não existem nos repositórios; estão em `MISE_TOOLS` |
 
 O `mise` instala os binários em `~/.local/share/mise/`, e os **shims não estão
@@ -63,7 +63,7 @@ stow -D nvim               # remove
 
 > O `--no-folding` cria um symlink por **arquivo**, nunca do diretório inteiro.
 > Sem isso, um app que grava no próprio diretório de config passaria a gravar
-> dentro do repositório. A exceção é o `xfce` (ver [xfce](#xfce)).
+> dentro do repositório.
 
 ## Pacotes
 
@@ -76,7 +76,6 @@ stow -D nvim               # remove
 | `fish` | shell de login: mise, starship, pyenv e as envs do `api_gv3` |
 | `starship` | prompt do shell (ícone de branch no tamanho cheio) |
 | `gitconfig` | git |
-| `xfce` | atalhos, painel e demais configs do XFCE, mais o autostart do `xcape` e do `polkit-gnome` |
 
 ## fish
 
@@ -91,31 +90,6 @@ interpreta é o bash, e o fish só importa as variáveis que ele define.
 
 O `fish_variables` (variáveis universais) fica fora do repositório: o fish
 reescreve esse arquivo sozinho.
-
-## xfce
-
-| Atalho | Ação |
-| --- | --- |
-| `Super` (toque) | abre o Whisker Menu |
-| `Super+←` / `Super+→` | janela na metade esquerda / direita |
-| `Super+↑` | maximiza / restaura |
-| `Super+↓` | minimiza |
-
-Duas armadilhas do XFCE 4.20:
-
-- **Um atalho por ação no xfwm4.** Se uma ação tiver dois binds (o padrão
-  `<Super>KP_Right` e o `<Super>Right`, por exemplo), um deles some ao acaso.
-  Ao trocar um atalho de janela, apague o antigo.
-- **`Super_L` sozinho quebra todos os `Super+tecla`.** O atalho agarra o teclado
-  quando a tecla desce, e o xfwm4 não vê mais as combinações. Por isso o toque
-  na `Super` passa pelo `xcape` (`Super_L` → `Alt+F1`), e o `Alt+F1` abre o
-  Whisker Menu.
-
-O pacote linka o diretório `xfce-perchannel-xml` inteiro, e não arquivo por
-arquivo: o `xfconfd` salva gravando um arquivo novo por cima, o que trocaria um
-symlink por um arquivo comum sem aviso. Com o diretório linkado, toda mudança
-feita pelas Configurações cai aqui, inclusive painel, monitores e energia — o
-`git status` vai acusar essas mudanças.
 
 ## Paleta
 
