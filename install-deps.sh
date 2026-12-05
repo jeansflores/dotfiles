@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install-deps.sh — dependências destes dotfiles (Arch/CachyOS com XFCE)
+# install-deps.sh — dependências destes dotfiles (Arch/CachyOS com KDE Plasma)
 #
 #   ./install-deps.sh            instala os pacotes e habilita os serviços
 #   ./install-deps.sh --print    só imprime a linha do pacman, para colar num gist
@@ -11,8 +11,8 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Pacotes
 #
-# O desktop é o XFCE (X11). Aqui ficam só as ferramentas que estes dotfiles
-# configuram.
+# O desktop é o KDE Plasma (Wayland) da instalação do CachyOS, sem config
+# neste repositório. Aqui ficam só as ferramentas que estes dotfiles configuram.
 # ---------------------------------------------------------------------------
 PKGS=(
     # Terminal e ferramentas
@@ -20,13 +20,8 @@ PKGS=(
     btop
     fish                        #     shell
     starship                    #     prompt do shell
-    xclip                       #     área de transferência do Neovim no X11
+    wl-clipboard                #     área de transferência do Neovim no Wayland
 
-    # Desktop
-    xfce4
-    xfce4-goodies               #     inclui o Whisker Menu
-    xcape                       #     toque na Super abre o Whisker Menu
-    polkit-gnome                #     agente de senha do polkit (pkexec)
 
     # Sistema
     power-profiles-daemon       #     perfis de energia
@@ -92,12 +87,6 @@ if [[ "${1:-}" == "--stow" ]]; then
     # --no-folding cria symlink por arquivo, nunca do diretório inteiro: assim
     # apps que escrevem no próprio diretório de config não sujam o repositório.
     stow --no-folding "${STOW_PKGS[@]}"
-    # O xfce é a exceção: o xfconfd salva gravando um arquivo novo por cima, o que
-    # troca um symlink por arquivo comum. Por isso o diretório
-    # xfce-perchannel-xml inteiro vira um link (folding), e os pais têm que
-    # existir antes para o stow não linkar o ~/.config todo.
-    mkdir -p ~/.config/xfce4/xfconf ~/.config/autostart
-    stow xfce
 fi
 
 cat <<'EOF'
