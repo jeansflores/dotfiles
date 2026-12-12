@@ -1,7 +1,7 @@
-# Tokyo Night (btop upstream tokyo-night.theme) com fundo preto puro, como kitty, nvim e herdr.
+# Tokyo Night (btop upstream tokyo-night.theme) com o fundo cinza-escuro do herdr-app (#17191d), como kitty, nvim e herdr.
 
 # Main bg
-theme[main_bg]="#000000"
+theme[main_bg]="#17191d"
 
 # Main text color
 theme[main_fg]="#cfc9c2"

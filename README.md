@@ -1,7 +1,7 @@
 # dotfiles
 
 Configuração das ferramentas de terminal que uso no CachyOS, toda na paleta
-**Tokyo Night** com fundo preto. O desktop é o **KDE Plasma** (Wayland) da instalação do
+**Tokyo Night** com o fundo cinza-escuro do herdr. O desktop é o **KDE Plasma** (Wayland) da instalação do
 CachyOS, sem config aqui.
 
 Os arquivos são organizados em pacotes [GNU Stow](https://www.gnu.org/software/stow/):
@@ -93,32 +93,35 @@ reescreve esse arquivo sozinho.
 
 ## Paleta
 
-Uma paleta só, **Tokyo Night** (variante *night*) com **fundo preto puro**
-(`#000000`): as cores de texto e os 16 ANSI são as do
+Uma paleta só, **Tokyo Night** (variante *night*) com o **fundo cinza-escuro do
+herdr-app** (`#17191d`): as cores de texto e os 16 ANSI são as do
 [tokyonight.nvim](https://github.com/folke/tokyonight.nvim); só os fundos, que
-no tema original têm um tom azulado (`#1a1b26`, `#16161e`), viram preto.
+no tema original têm um tom azulado (`#1a1b26`, `#16161e`), viram `#17191d`
+(editor, terminal) e `#131418` (sidebar, statusline, floats, barra de abas).
+O `#17191d` veio de um print do herdr-app, que pinta a própria interface nesse
+tom; preto puro ficava pesado ao lado dele.
 
 | arquivo | o que tem |
 | --- | --- |
 | `kitty/.config/kitty/current-theme.conf` | `extras/kitty/tokyonight_night.conf` do tokyonight.nvim, incluído pelo `kitty.conf`, com os fundos trocados |
 | `btop/.config/btop/themes/tokyo_night_black.theme` | o `tokyo-night.theme` que vem com o btop, com `main_bg` trocado |
-| `herdr/.config/herdr/config.toml` | herdr TUI: tema `terminal` + fundos pretos em `[theme.custom]` |
+| `herdr/.config/herdr/config.toml` | herdr TUI: tema `terminal` + fundos `#17191d`/`#131418` em `[theme.custom]` |
 | `herdr/.config/herdr-app/themes/tokyonight-black.json` | herdr-app: 16 ANSI do Tokyo Night, acento `blue`, escolhido no `settings.json` |
 | `nvim/…/plugins/colorscheme.lua` | `tokyonight-night` com `on_colors` só nos fundos (`bg`, `bg_dark`, `bg_float`, `bg_sidebar`, `bg_statusline`, `bg_popup`) |
 
 | papel | hex | | papel | hex |
 | --- | --- | --- | --- | --- |
-| `bg` (fundo) | `#000000` (original: `#1a1b26`) | | `red` | `#f7768e` |
+| `bg` (fundo) | `#17191d` (original: `#1a1b26`) | | `red` | `#f7768e` |
+| `bg_dark` (sidebar, floats) | `#131418` (original: `#16161e`) | | `magenta` | `#bb9af7` |
 | `bg_highlight` | `#292e42` | | `orange` | `#ff9e64` |
 | seleção (`bg_visual`) | `#283457` | | `yellow` | `#e0af68` |
 | `terminal_black` | `#414868` | | `green` | `#9ece6a` |
 | `comment` | `#565f89` | | `teal` | `#73daca` |
 | `fg_dark` | `#a9b1d6` | | `cyan` | `#7dcfff` |
 | `fg` (texto, cursor) | `#c0caf5` | | `blue` | `#7aa2f7` |
-| | | | `magenta` | `#bb9af7` |
 
 O `blue` é o acento (aba ativa do kitty, herdr). Destaques como a seleção e a
-linha ativa continuam no azul escuro do tema: só os fundos são pretos.
+linha ativa continuam no azul escuro do tema: só os fundos mudam.
 
 Quem decide *qual cor vai em qual token* no nvim é o próprio tokyonight, sem
 override; os níveis de colchete são o `rainbow-delimiters.nvim` com as cores da
@@ -135,10 +138,10 @@ O VSCode usa o tema **Catppuccin Mocha** da loja (extensão
 O tema `terminal` do herdr deriva dos 16 ANSI do terminal, mas põe o *texto*
 sobre a *cor de acento* — em paleta escura os dois são tons claros e o
 contraste cai para 1.4-2.8:1. A tabela `[theme.custom]` troca os fundos pelos
-fundos pretos e o texto volta a sentar sobre escuro.
+fundos escuros da paleta e o texto volta a sentar sobre escuro.
 
 O herdr-app (a janela nativa) usa o tema `tokyonight-black.json`, com o mesmo
-fundo `#000000` e o `blue` de acento, escolhido para a aparência escura no
+fundo `#17191d` e o `blue` de acento, escolhido para a aparência escura no
 `settings.json`.
 
 O herdr às vezes reescreve o próprio `config.toml`. Se o `git status` acusar

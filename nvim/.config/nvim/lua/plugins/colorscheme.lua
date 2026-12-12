@@ -1,5 +1,6 @@
--- Tokyo Night (night) com fundo preto puro: todos os fundos que o tema pinta
--- em tom azulado viram #000000. kitty, btop e herdr usam o mesmo fundo.
+-- Tokyo Night (night) com o fundo cinza-escuro do herdr-app (#17191d) no lugar
+-- do tom azulado; sidebar, statusline e floats um nível abaixo (#131418).
+-- kitty, btop e herdr usam o mesmo par.
 return {
   {
     -- colchetes por nível, como o bracket pair colorization do VSCode; as
@@ -12,13 +13,13 @@ return {
     opts = {
       style = "night",
       on_colors = function(c)
-        c.bg = "#000000"
-        c.bg_dark = "#000000"
-        c.bg_dark1 = "#000000"
-        c.bg_float = "#000000"
-        c.bg_sidebar = "#000000"
-        c.bg_statusline = "#000000"
-        c.bg_popup = "#000000"
+        c.bg = "#17191d"
+        c.bg_dark = "#131418"
+        c.bg_dark1 = "#131418"
+        c.bg_float = "#131418"
+        c.bg_sidebar = "#131418"
+        c.bg_statusline = "#131418"
+        c.bg_popup = "#131418"
       end,
     },
   },
