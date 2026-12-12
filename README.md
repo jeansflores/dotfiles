@@ -1,7 +1,7 @@
 # dotfiles
 
 Configuração das ferramentas de terminal que uso no CachyOS, toda na paleta
-**Catppuccin Mocha**. O desktop é o **KDE Plasma** (Wayland) da instalação do
+**Tokyo Night** com fundo preto. O desktop é o **KDE Plasma** (Wayland) da instalação do
 CachyOS, sem config aqui.
 
 Os arquivos são organizados em pacotes [GNU Stow](https://www.gnu.org/software/stow/):
@@ -93,75 +93,36 @@ reescreve esse arquivo sozinho.
 
 ## Paleta
 
-Uma paleta só, **Catppuccin Mocha** com o **fundo preto do herdr**: as cores de
-texto e os 16 ANSI são os dos ports oficiais do
-[Catppuccin](https://github.com/catppuccin); só os fundos (`base`, `mantle`,
-`crust`) trocam pelo `#17191d` que o tema `graphite` do herdr-app pinta, e a
-seleção passa a ser `surface1` com `text`, como no herdr.
+Uma paleta só, **Tokyo Night** (variante *night*) com **fundo preto puro**
+(`#000000`): as cores de texto e os 16 ANSI são as do
+[tokyonight.nvim](https://github.com/folke/tokyonight.nvim); só os fundos, que
+no tema original têm um tom azulado (`#1a1b26`, `#16161e`), viram preto.
 
 | arquivo | o que tem |
 | --- | --- |
-| `kitty/.config/kitty/current-theme.conf` | `mocha.conf` de [catppuccin/kitty](https://github.com/catppuccin/kitty), incluído pelo `kitty.conf`, com os fundos e a seleção trocados |
-| `btop/.config/btop/themes/catppuccin_mocha.theme` | de [catppuccin/btop](https://github.com/catppuccin/btop), com `main_bg` trocado |
-| `herdr/.config/herdr/config.toml` | herdr TUI: tema `terminal` + fundos escuros em `[theme.custom]` |
-| `herdr/.config/herdr-app/themes/catppuccin-black.json` | herdr-app: 16 ANSI do Mocha, acento `mauve`, escolhido no `settings.json` |
-| `nvim/…/plugins/colorscheme.lua` | `catppuccin-mocha` ([catppuccin/nvim](https://github.com/catppuccin/nvim)) com `color_overrides` só nos fundos |
+| `kitty/.config/kitty/current-theme.conf` | `extras/kitty/tokyonight_night.conf` do tokyonight.nvim, incluído pelo `kitty.conf`, com os fundos trocados |
+| `btop/.config/btop/themes/tokyo_night_black.theme` | o `tokyo-night.theme` que vem com o btop, com `main_bg` trocado |
+| `herdr/.config/herdr/config.toml` | herdr TUI: tema `terminal` + fundos pretos em `[theme.custom]` |
+| `herdr/.config/herdr-app/themes/tokyonight-black.json` | herdr-app: 16 ANSI do Tokyo Night, acento `blue`, escolhido no `settings.json` |
+| `nvim/…/plugins/colorscheme.lua` | `tokyonight-night` com `on_colors` só nos fundos (`bg`, `bg_dark`, `bg_float`, `bg_sidebar`, `bg_statusline`, `bg_popup`) |
 
 | papel | hex | | papel | hex |
 | --- | --- | --- | --- | --- |
-| `base` (fundo) | `#17191d` (Mocha: `#1e1e2e`) | | `red` | `#f38ba8` |
-| `mantle` | `#131418` (Mocha: `#181825`) | | `maroon` | `#eba0ac` |
-| `crust` | `#0f1013` (Mocha: `#11111b`) | | `peach` | `#fab387` |
-| `surface0` | `#313244` | | `yellow` | `#f9e2af` |
-| `surface1` | `#45475a` | | `green` | `#a6e3a1` |
-| `surface2` | `#585b70` | | `teal` | `#94e2d5` |
-| `overlay2` | `#9399b2` | | `sky` | `#89dceb` |
-| `subtext1` | `#bac2de` | | `blue` | `#89b4fa` |
-| `subtext0` | `#a6adc8` | | `lavender` | `#b4befe` |
-| `text` | `#cdd6f4` | | `mauve` | `#cba6f7` |
-| `rosewater` (cursor) | `#f5e0dc` | | `pink` | `#f5c2e7` |
+| `bg` (fundo) | `#000000` (original: `#1a1b26`) | | `red` | `#f7768e` |
+| `bg_highlight` | `#292e42` | | `orange` | `#ff9e64` |
+| seleção (`bg_visual`) | `#283457` | | `yellow` | `#e0af68` |
+| `terminal_black` | `#414868` | | `green` | `#9ece6a` |
+| `comment` | `#565f89` | | `teal` | `#73daca` |
+| `fg_dark` | `#a9b1d6` | | `cyan` | `#7dcfff` |
+| `fg` (texto, cursor) | `#c0caf5` | | `blue` | `#7aa2f7` |
+| | | | `magenta` | `#bb9af7` |
 
-Nos terminais, o `normal` e o `bright` de cada ANSI são a mesma cor, como no
-port oficial; só `black` (`surface1`/`surface2`) e `white` (`subtext1`/`subtext0`)
-mudam. O `mauve` é o acento do herdr.
+O `blue` é o acento (aba ativa do kitty, herdr). Destaques como a seleção e a
+linha ativa continuam no azul escuro do tema: só os fundos são pretos.
 
-### Papéis
-
-Os terminais só mostram os 16 ANSI. Quem decide *qual cor vai em qual token* é
-o catppuccin/nvim, sem nenhum override. Para Go e TypeScript, isso dá:
-
-| token | cor |
-| --- | --- |
-| keywords (`func`, `type`, `struct`, `import`, `return`, `const`) | mauve |
-| condicionais (`if`, `else`, `switch`), em itálico no nvim | mauve |
-| tipos (`Shape`, `fmt.State`, interfaces, classes) | yellow |
-| tipos builtin (`string`, `int`, `error`, `number`) | mauve |
-| nome de pacote/módulo (`fmt`, `package main`), em itálico | yellow |
-| funções e métodos | blue |
-| builtins (`len`, `make`, `append`) | peach |
-| variáveis | text |
-| parâmetros | maroon |
-| campos e propriedades | lavender |
-| números, booleanos, constantes, `nil` | peach |
-| strings | green |
-| escapes em string, regex | pink |
-| `%s` e outros verbos de formato | teal |
-| operadores (`:=`, `*`, `==`) | sky |
-| pontuação (`,`, `.`, `;`, `:` de tipo) | overlay2 |
-| `this`/`self`, `console` | red |
-| comentários, em itálico | overlay2 |
-| colchetes, por nível de aninhamento | red, yellow, blue, peach, green, mauve |
-
-Os tokens semânticos do LSP usam os grupos `@lsp.type.*` do catppuccin. Os
-níveis de colchete são o `rainbow-delimiters.nvim` com as cores da integração
-do catppuccin.
-
-Os `color_overrides` do nvim mudam só `base`, `mantle` e `crust`; os papéis
-acima continuam os do catppuccin.
-
-O colorscheme é `catppuccin-mocha`, e não `catppuccin`: o Neovim 0.12 traz um
-`colors/catppuccin.vim` próprio no runtime, que é achado antes do plugin e
-pinta as variáveis de `flamingo`.
+Quem decide *qual cor vai em qual token* no nvim é o próprio tokyonight, sem
+override; os níveis de colchete são o `rainbow-delimiters.nvim` com as cores da
+integração do tokyonight.
 
 ### VSCode
 
@@ -174,12 +135,11 @@ O VSCode usa o tema **Catppuccin Mocha** da loja (extensão
 O tema `terminal` do herdr deriva dos 16 ANSI do terminal, mas põe o *texto*
 sobre a *cor de acento* — em paleta escura os dois são tons claros e o
 contraste cai para 1.4-2.8:1. A tabela `[theme.custom]` troca os fundos pelos
-níveis escuros da paleta e o texto volta a sentar sobre escuro.
+fundos pretos e o texto volta a sentar sobre escuro.
 
-O herdr-app (a janela nativa) usa o tema `catppuccin-black.json`, com o mesmo
-fundo `#17191d` e o `mauve` de acento, escolhido para a aparência escura no
-`settings.json`. O `#17191d` veio de um print do tema `graphite`: o terminal
-do herdr responde `#282c34` à consulta OSC 11, mas não é o que ele pinta.
+O herdr-app (a janela nativa) usa o tema `tokyonight-black.json`, com o mesmo
+fundo `#000000` e o `blue` de acento, escolhido para a aparência escura no
+`settings.json`.
 
 O herdr às vezes reescreve o próprio `config.toml`. Se o `git status` acusar
 mudança nele, foi isso.
